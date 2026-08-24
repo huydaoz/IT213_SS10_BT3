@@ -1,0 +1,26 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: rikkeipay-prompt-registry-service
+  ai:
+    ollama:
+      base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+      chat:
+        options:
+          model: llama3.2:latest
+          temperature: 0.1
+
+langfuse:
+  public-key: ${LANGFUSE_PUBLIC_KEY:pk-lf-dev-default}
+  secret-key: ${LANGFUSE_SECRET_KEY:sk-lf-dev-default}
+  host: ${LANGFUSE_HOST:https://cloud.langfuse.com}
+  prompt:
+    name: rikkeipay-transfer-prompt
+    label: production
+
+logging:
+  level:
+    root: INFO
+    com.rikkeipay: DEBUG
